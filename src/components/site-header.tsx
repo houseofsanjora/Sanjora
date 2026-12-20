@@ -1,0 +1,5 @@
+"use client";
+import Link from "next/link";
+import { Search, Heart, ShoppingBag, Menu } from "lucide-react";
+import { useState } from "react";
+export function SiteHeader(){const [open,setOpen]=useState(false);return <header className="site-header"><button className="mobile-menu" aria-label="Toggle menu" onClick={()=>setOpen(!open)}><Menu/></button><Link href="/" className="wordmark">SANJORA<span>HANDCRAFTED LIVING</span></Link><nav className={open?"nav-links nav-open":"nav-links"}><div className="nav-dropdown"><Link href="/collections">Collections</Link><div className="dropdown-panel"><Link href="/collections/aura">AURA — Candles</Link><Link href="/collections/forma">FORMA — InstaCast</Link><Link href="/collections/luster">LUSTER — Resin Art</Link></div></div><Link href="/our-journey">Our Journey</Link><Link href="/gift-sets">Gift Sets</Link><Link href="/contact">Contact</Link></nav><div className="header-actions"><Link href="/search" aria-label="Search"><Search/></Link><Link href="/wishlist" aria-label="Wishlist"><Heart/></Link><Link href="/cart" aria-label="Cart"><ShoppingBag/></Link></div></header>}
