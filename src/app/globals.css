@@ -117,3 +117,73 @@ a,button{ -webkit-tap-highlight-color:transparent }
   .product-photo:hover img{transform:scale(1.065)}
   .button-dark:hover,.button-light:hover{box-shadow:0 10px 24px #6B4A3F20}
 }
+
+
+/* SANJORA — considered motion & tactile interaction polish */
+:root{
+  --ivory:#F1E5D9;
+  --beige:#D9C4B0;
+  --burgundy:#8D4549;
+  --terracotta:#B4694F;
+  --dusty-rose:#C99A97;
+  --earth:#6B4A3F;
+  --motion-fast:220ms;
+  --motion-base:420ms;
+  --motion-slow:850ms;
+}
+html{scroll-padding-top:92px}
+.site-header{
+  background:rgba(241,229,217,.92);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  transition:background-color var(--motion-base) var(--ease-silk),box-shadow var(--motion-base) var(--ease-silk);
+}
+.nav-links a,.header-actions a{transition:color var(--motion-fast) var(--ease-silk),opacity var(--motion-fast) var(--ease-silk),transform var(--motion-fast) var(--ease-silk)}
+.nav-links a:active,.header-actions a:active{opacity:.65;transform:scale(.97)}
+.dropdown-panel{border:1px solid rgba(141,69,73,.12);box-shadow:0 18px 45px rgba(75,45,39,.10)}
+.dropdown-panel a{position:relative}
+.dropdown-panel a::after{content:"";position:absolute;left:0;bottom:5px;width:0;height:1px;background:var(--burgundy);transition:width var(--motion-base) var(--ease-silk)}
+.dropdown-panel a:hover::after{width:calc(100% - 6px)}
+.button{transition:transform var(--motion-fast) var(--ease-silk),box-shadow var(--motion-base) var(--ease-silk),background-color var(--motion-fast) var(--ease-silk),color var(--motion-fast) var(--ease-silk)}
+.button:focus-visible,.text-link:focus-visible,.wish-button:focus-visible{outline:2px solid var(--burgundy);outline-offset:5px}
+.button-dark:hover{background:#783a40}
+.button-light:hover{background:#fff8ef}
+.product-card{will-change:transform}
+.product-photo{isolation:isolate}
+.product-photo img{will-change:transform;transition:transform 1s var(--ease-silk),filter .8s var(--ease-silk)}
+.product-photo::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(54,34,29,.10));opacity:0;transition:opacity var(--motion-base) var(--ease-silk);pointer-events:none}
+.product-photo:hover::before{opacity:1}
+.product-meta{transition:transform var(--motion-base) var(--ease-silk)}
+.product-card:hover .product-meta{transform:translateY(-2px)}
+.product-name:focus-visible,.text-link:focus-visible{outline-offset:3px}
+.wish-button{background:rgba(241,229,217,.72);transition:background-color var(--motion-fast),color var(--motion-fast),transform var(--motion-base) var(--ease-silk)}
+.wish-button:hover{background:var(--ivory);transform:scale(1.08)}
+.wish-button.is-saved{background:rgba(141,69,73,.09)}
+.add-cart{position:relative;overflow:hidden}
+.add-cart::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.16);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-silk);pointer-events:none}
+.add-cart:hover::after{transform:scaleX(1)}
+.add-cart.is-added::after{display:none}
+.quantity button:focus-visible{outline:1px solid var(--burgundy);outline-offset:2px}
+.field input:focus{background:#fffaf5}
+.collection-tile{position:relative;overflow:hidden}
+.collection-tile::after{content:"";position:absolute;inset:12px;border:1px solid rgba(141,69,73,0);pointer-events:none;transition:border-color .5s var(--ease-silk),inset .5s var(--ease-silk)}
+.collection-tile:hover::after{inset:18px;border-color:rgba(141,69,73,.18)}
+.story-image{overflow:hidden}
+.story-image img{transition:transform 1.1s var(--ease-silk)}
+.story-image:hover img{transform:scale(1.035)}
+.closing .button{margin-top:5px}
+@keyframes sanjora-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sanjora-soft-zoom{from{transform:scale(1.045)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .page-intro{animation:sanjora-rise .8s var(--ease-silk) both}
+  .hero-image{animation:hero-image-settle 2.2s var(--ease-silk) both}
+}
+@media(hover:none){
+  .collection-tile::after{display:none}
+  .product-card:hover{transform:none}
+  .product-photo:hover::before{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .site-header,.product-card,.product-photo img,.story-image img,.collection-tile::after,.button,.text-link,.nav-links a,.header-actions a{transition:none!important}
+}
