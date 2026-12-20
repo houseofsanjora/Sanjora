@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum OrderStatus { PENDING PAID PROCESSING SHIPPED DELIVERED CANCELLED REFUNDED }
+enum ReviewStatus { PENDING APPROVED REJECTED }
+model Product {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  name        String
+  description String
+  pricePaise  Int
+  image       String
+  collection  String
+  active      Boolean     @default(true)
+  stock       Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+  reviews     Review[]
+}
+model Order {
+  id                    String      @id @default(cuid())
+  orderNumber           String      @unique
+  email                 String
+  phone                 String
+  fullName              String
+  addressLine1          String
+  addressLine2          String?
+  city                  String
+  state                 String
+  postalCode            String
+  paymentMethod         String
+  paymentStatus         String      @default("PENDING")
+  status                OrderStatus @default(PENDING)
+  subtotalPaise         Int
+  shippingPaise         Int         @default(0)
+  totalPaise            Int
+  razorpayOrderId       String?     @unique
+  razorpayPaymentId     String?     @unique
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+  items                 OrderItem[]
+}
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  productId      String
+  productName    String
+  unitPricePaise Int
+  quantity       Int
+  order          Order   @relation(fields: [orderId], references: [id])
+  product        Product @relation(fields: [productId], references: [id])
+}
+model Review {
+  id        String       @id @default(cuid())
+  productId String
+  name      String
+  rating    Int
+  title     String
+  body      String
+  status    ReviewStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+  product   Product      @relation(fields: [productId], references: [id])
+}
