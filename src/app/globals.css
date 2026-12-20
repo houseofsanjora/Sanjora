@@ -8,3 +8,58 @@
 /* Checkout */
 .checkout-shell{padding-bottom:130px}.checkout-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.75fr);gap:7%;align-items:start;max-width:1200px;margin:0 auto}.checkout-form{display:grid;gap:38px}.checkout-section{border-bottom:1px solid var(--line);padding-bottom:34px}.checkout-section h2{font:30px 'Playfair Display',serif;font-weight:400;margin:14px 0 25px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}.field{display:grid;gap:8px;font-size:11px;color:#625b52}.field-wide{grid-column:1/-1}.field span{color:var(--muted);font-size:10px}.field input{width:100%;border:1px solid #d9d1c6;background:#fbf9f5;padding:14px 13px;color:var(--ink);font:13px 'DM Sans',sans-serif;outline:none;border-radius:0}.field input:focus{border-color:var(--terracotta);box-shadow:0 0 0 2px #b4694f18}.checkout-review{border:0;cursor:pointer;justify-content:space-between;max-width:100%}.checkout-summary{position:sticky;top:115px}.checkout-item{display:grid;grid-template-columns:58px 1fr auto;gap:13px;align-items:center;padding:12px 0;border-bottom:1px solid #d8d0c5}.checkout-item-image{position:relative;width:58px;height:68px;background:#e1d8cc}.checkout-item-image img{object-fit:cover}.checkout-item>div:nth-child(2){display:grid;gap:6px}.checkout-item strong{font:14px 'Playfair Display',serif}.checkout-item small{font-size:10px;color:var(--muted)}.checkout-item b{font-size:11px}.summary-line{display:flex;justify-content:space-between;gap:14px;font-size:11px}.summary-line>span:last-child{color:var(--muted);text-align:right}.summary-total{border-top:1px solid #d8d0c5;padding-top:18px;font-size:12px}.checkout-summary>p{font-size:10px;line-height:1.7;color:var(--muted)}.checkout-link{justify-content:center}.review-notice{padding:18px;background:#e9e2d8;border-left:2px solid var(--terracotta);font-size:12px;line-height:1.7}.review-notice p{margin:7px 0 0;color:#6f685f}.order-summary small{line-height:1.6}
 @media(max-width:800px){.checkout-layout{grid-template-columns:1fr;gap:30px}.checkout-summary{position:static;grid-row:1}.form-grid{grid-template-columns:1fr}.field-wide{grid-column:auto}.checkout-section h2{font-size:26px}}
+
+
+/* Sanjora motion system — quiet, tactile interactions */
+:root{--ease-silk:cubic-bezier(.22,.61,.36,1);--ease-soft:cubic-bezier(.2,.8,.2,1)}
+a,button{ -webkit-tap-highlight-color:transparent }
+.button,.text-link,.nav-links a,.header-actions a,.wordmark,.wish-button,.quantity button{transition:color .25s var(--ease-silk),background-color .25s var(--ease-silk),border-color .25s var(--ease-silk),transform .25s var(--ease-silk),opacity .25s var(--ease-silk)}
+.button{position:relative;overflow:hidden;isolation:isolate}
+.button::before{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transform:translateY(105%);transition:transform .45s var(--ease-silk),opacity .35s}
+.button:hover::before{transform:translateY(0);opacity:.07}
+.button svg,.text-link svg{transition:transform .3s var(--ease-silk)}
+.button:hover svg{transform:translateX(4px)}
+.text-link:hover{color:var(--terracotta);border-color:var(--terracotta)}
+.text-link:hover svg{transform:translate(3px,3px)}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease-silk)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.header-actions a:hover{color:var(--terracotta);transform:translateY(-2px)}
+.wordmark:hover{opacity:.72}
+.dropdown-panel{opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .22s,transform .22s,visibility .22s}
+.nav-dropdown:hover .dropdown-panel,.nav-dropdown:focus-within .dropdown-panel{display:block;opacity:1;visibility:visible;transform:translateY(0)}
+.hero-image{transform:scale(1.035);animation:hero-image-settle 1.8s var(--ease-silk) both}
+.hero-shade{animation:shade-arrive 1.1s ease both}
+.hero-copy .eyebrow,.hero-copy h1,.hero-copy p,.hero-copy .button{opacity:0;animation:copy-arrive .85s var(--ease-silk) forwards}
+.hero-copy .eyebrow{animation-delay:.18s}.hero-copy h1{animation-delay:.32s}.hero-copy p{animation-delay:.48s}.hero-copy .button{animation-delay:.62s}
+.hero-index{animation:fade-in 1s .9s both}
+.product-photo{background:#e1d8cc}
+.product-photo img{transition:transform .85s var(--ease-silk),filter .65s var(--ease-silk)}
+.product-photo:hover img{transform:scale(1.07);filter:saturate(.92)}
+.product-photo::after{content:"";position:absolute;inset:0;border:1px solid #fff0;transition:border-color .35s;pointer-events:none}
+.product-photo:hover::after{border-color:#ffffff70}
+.product-tag{transition:transform .35s var(--ease-silk),background-color .35s}
+.product-photo:hover .product-tag{transform:translateY(-3px);background:#fffaf2}
+.product-name{transition:color .25s}.product-name:hover{color:var(--terracotta)}
+.wish-button{cursor:pointer;transition:transform .25s var(--ease-silk),color .25s}
+.wish-button:hover{transform:scale(1.15);color:var(--terracotta)}
+.collection-tile{transition:background-color .35s var(--ease-silk)}
+.collection-tile:hover{background-color:#e8d8c9}
+.detail-image img{transition:transform 1s var(--ease-silk)}
+.detail-image:hover img{transform:scale(1.025)}
+.field input{transition:border-color .2s,box-shadow .2s}
+.cart-thumb img,.checkout-item-image img{transition:transform .5s var(--ease-silk)}
+.cart-row:hover .cart-thumb img{transform:scale(1.05)}
+.quantity button:hover{color:var(--terracotta);transform:scale(1.12)}
+@keyframes copy-arrive{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-image-settle{from{transform:scale(1.09)}to{transform:scale(1.035)}}
+@keyframes shade-arrive{from{opacity:.45}to{opacity:1}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@supports(animation-timeline:view()){
+ .intro,.collection-band,.story,.closing,.page-intro,.collection-list,.catalog-grid,.product-detail,.cart-layout,.checkout-layout,.journey-copy,.contact-panel{animation:section-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+ .product-card{animation:card-arrive linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
+}
+@keyframes section-arrive{from{opacity:.35;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes card-arrive{from{opacity:.45;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:none){.product-photo:hover img,.detail-image:hover img{transform:none}.button:hover::before{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0ms!important}}
