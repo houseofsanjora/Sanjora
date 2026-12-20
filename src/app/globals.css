@@ -63,3 +63,30 @@ a,button{ -webkit-tap-highlight-color:transparent }
 @keyframes card-arrive{from{opacity:.45;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(hover:none){.product-photo:hover img,.detail-image:hover img{transform:none}.button:hover::before{opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;animation-delay:0ms!important}}
+
+
+/* Refined microinteractions */
+:focus-visible{outline:2px solid var(--terracotta);outline-offset:4px}
+.button-dark,.button-light{transition:transform .28s var(--ease-silk),box-shadow .28s var(--ease-silk),background-color .28s var(--ease-silk)}
+.button-dark:hover,.button-light:hover{transform:translateY(-2px);box-shadow:0 9px 22px #29251f20}
+.button:active,.wish-button:active,.quantity button:active{transform:scale(.97)}
+.add-cart{min-height:52px}
+.add-cart.is-added{background:#53664d;color:#fff;animation:added-pop .38s var(--ease-silk)}
+.wish-button{width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.wish-button.is-saved{color:var(--terracotta)}
+.wish-button.is-saved svg{animation:heart-pop .38s var(--ease-silk)}
+.product-card{transition:transform .35s var(--ease-silk)}
+.product-card:hover{transform:translateY(-3px)}
+.collection-tile:hover .text-link{color:var(--terracotta)}
+.collection-tile .text-link svg{transition:transform .3s var(--ease-silk)}
+.collection-tile:hover .text-link svg{transform:translate(3px,-3px)}
+.dropdown-panel{z-index:30}
+.dropdown-panel a{transition:padding-left .22s var(--ease-silk),color .22s}
+.dropdown-panel a:hover{padding-left:6px;color:var(--terracotta)}
+.quantity button{min-width:25px;min-height:28px;border-radius:50%;transition:background-color .2s,color .2s,transform .2s}
+.quantity button:hover{background:#e9e0d5}
+.remove:hover{color:var(--terracotta)!important}
+.field input:focus-visible{outline:none}
+@keyframes heart-pop{0%{transform:scale(.72)}55%{transform:scale(1.24)}100%{transform:scale(1)}}
+@keyframes added-pop{0%{transform:scale(.98)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.product-card,.add-cart.is-added,.wish-button.is-saved svg{animation:none;transition:none}}
