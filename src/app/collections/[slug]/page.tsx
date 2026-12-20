@@ -1,0 +1,3 @@
+import {notFound} from "next/navigation";import {collections,products} from "@/lib/catalog";import {ProductCard} from "@/components/product-card";
+export function generateStaticParams(){return collections.map(c=>({slug:c.slug}))}
+export default async function CollectionPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const c=collections.find(x=>x.slug===slug);if(!c)notFound();const items=products.filter(p=>p.collection===slug);return <main className={"collection-page page-"+slug}><header className="page-intro"><span className="eyebrow">{c.subtitle} · THE SANJORA COLLECTION</span><h1>{c.name}</h1><p>{c.description}</p></header><section className="catalog-grid">{items.map(p=><ProductCard key={p.slug} product={p}/>)}</section></main>}
